@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Dashboard</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background-color: #f4f7f6;
+            display: flex;
+            min-height: 100vh;
+        }
+
+        nav {
+            width: 240px;
+            background: #47515d;
+            color: white;
+            padding: 2rem 1rem;
+            display: flex;
+            flex-direction: column;
+        }
+
+        nav h1 {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        nav a {
+            color: #bdc3c7;
+            text-decoration: none;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 5px;
+            transition: 0.3s;
+        }
+
+        nav a.active, nav a:hover {
+            background: #5a6675;
+            color: white;
+        }
+
+        main {
+            flex: 1;
+            padding: 2rem;
+            overflow-y: auto;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .stat-card h3 {
+            font-size: 0.8rem;
+            color: #888;
+            text-transform: uppercase;
+        }
+
+        .stat-card p {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .table-container {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            text-align: left;
+            padding: 12px;
+            border-bottom: 2px solid #f4f7f6;
+            color: #666;
+        }
+
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #f4f7f6;
+        }
+
+        .status-badge {
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+
+        @media (max-width: 768px) {
+            body { flex-direction: column; }
+            nav { width: 100%; padding: 1rem; }
+            nav h1 { margin-bottom: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <h1>Subminder</h1>
+        <a href="#" class="active">Overview</a>
+        <a href="#">Subscriptions</a>
+        <a href="#">Settings</a>
+        <a href="/signIn" style="margin-top: auto; color: red;">Logout</a>
+    </nav>
+
+    <main>
+        <div class="header">
+            <h2>Welcome, <%= user.fullname %></h2>
+            <button style="padding: 10px 20px; background: #47515d; color: white; border: none; border-radius: 6px; cursor: pointer;">
+                + Add New
+            </button>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h3>Active Trials</h3>
+                <p><%= user.activeCount %></p>
+            </div>
+            <div class="stat-card">
+                <h3>Expiring Soon</h3>
+                <p><%= user.expiringSoon %></p>
+            </div>
+            <div class="stat-card">
+                <h3>Monthly Savings</h3>
+                <p>₦<%= user.totalSavings %></p>
+            </div>
+        </div>
+
+        <div class="table-container">
+            <h3>Recent Subscriptions</h3>
+            <br>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Service</th>
+                        <th>Start Date</th>
+                        <th>End Date</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% user.items.forEach(item => { %>
+                    <tr>
+                        <td><strong><%= item.name %></strong></td>
+                        <td><%= item.start %></td>
+                        <td><%= item.end %></td>
+                        <td><span class="status-badge"><%= item.status %></span></td>
+                    </tr>
+                    <% }) %>
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+</body>
+</html>
